@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ProofPin — Every product has a story. We make it trustworthy.</title>
+<meta name="description" content="ProofPin creates a verified digital identity for every second-hand product. Scan, verify, trust." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css" />
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+
+<!-- SVG icon sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 20 6v6c0 5-3.4 8.2-8 9.5C7.4 20.2 4 17 4 12V6l8-3.5Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m8.6 12 2.3 2.3 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="14" y="3" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="14" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M14 14h3v3h-3zM19 19h2M14 19h2M19 14v2" stroke="currentColor" stroke-width="1.6" fill="none"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z" fill="currentColor"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <a class="brand" href="#home" data-link="home" aria-label="ProofPin home">
+    <span class="brand-mark"><svg><use href="#i-pin"/></svg></span>
+    <span class="brand-word">PROOF<span>PIN</span></span>
+  </a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#problem" data-scroll>Problem</a>
+    <a href="#how" data-scroll>How it works</a>
+    <a href="#features" data-scroll>Features</a>
+    <a href="#vision" data-scroll>Vision</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="btn btn-ghost btn-sm" id="navVerify">Verify a product</button>
+    <button class="btn btn-lime btn-sm" id="navLaunch">Launch app <svg><use href="#i-arrow"/></svg></button>
+    <button class="icon-btn nav-menu" id="navMenu" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<main>
+<!-- ================= HOME ================= -->
+<section class="view view-home active" id="view-home">
+
+  <div class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="dot"></span> VERIFIED DIGITAL IDENTITY <span class="eyebrow-sep">/</span> EST. 2026</div>
+      <h1>Every product<br>has a <em>story.</em><br><span class="h1-muted">We make it<br>trustworthy.</span></h1>
+      <p class="hero-lead">A tamper-proof digital passport for the things we buy second-hand. One scan reveals the entire journey — ownership, repairs, condition, authenticity.</p>
+      <div class="hero-cta">
+        <button class="btn btn-lime btn-lg" data-action="launch">Explore the platform <svg><use href="#i-arrow"/></svg></button>
+        <button class="btn btn-outline btn-lg" data-action="verify">Scan a ProofPin <svg><use href="#i-qr"/></svg></button>
+      </div>
+      <div class="hero-meta">
+        <div><strong id="heroScans">12,847</strong><span>tag scans</span></div>
+        <div><strong id="heroVerified">9,234</strong><span>verifications</span></div>
+        <div><strong>100%</strong><span>traceable history</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="scene-frame" id="sceneFrame">
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        <div class="scene-grid" aria-hidden="true"></div>
+        <canvas id="heroCanvas" aria-label="Interactive 3D ProofPin product passport"></canvas>
+        <div class="hud hud-top"><span class="hud-led"></span> OBJECT // PP-2094-LX <span class="hud-dim">LIVE</span></div>
+        <div class="hud hud-left">TRUST SCORE<br><b>94<span>/100</span></b></div>
+        <div class="hud hud-right">OWNERS <b>03</b><br>CHECKS <b>05</b></div>
+        <div class="hud hud-bottom">DRAG TO ROTATE <span class="hud-dim">//</span> SCROLL TO EXPLORE</div>
+      </div>
+      <div class="visual-caption"><span>FIG. 01</span> The ProofPin tag — a physical-digital link to a product's permanent record.</div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>TRUST <i>✳</i> TRANSPARENCY <i>✳</i> CIRCULAR ECONOMY <i>✳</i> VERIFIED HISTORY <i>✳</i> </span>
+      <span>TRUST <i>✳</i> TRANSPARENCY <i>✳</i> CIRCULAR ECONOMY <i>✳</i> VERIFIED HISTORY <i>✳</i> </span>
+    </div>
+  </div>
+
+  <!-- PROBLEM -->
+  <section class="section" id="problem">
+    <div class="section-head reveal">
+      <div class="section-index">01 / THE PROBLEM</div>
+      <h2>Trust is the missing<br>layer in resale.</h2>
+      <p class="section-sub">Platforms connect buyers and sellers. Nobody verifies what happened <em>before</em> the listing went up.</p>
+    </div>
+    <div class="problem-grid">
+      <article class="problem-card reveal">
+        <div class="card-num">01</div>
+        <div class="problem-icon"><svg><use href="#i-clock"/></svg></div>
+        <h3>Unknown history</h3>
+        <p>Product history is often missing. Buyers hesitate, sellers under-price, and good items go unsold.</p>
+        <div class="quote">“Is this laptop refurbished, or genuinely used?”</div>
+      </article>
+      <article class="problem-card reveal">
+        <div class="card-num">02</div>
+        <div class="problem-icon"><svg><use href="#i-shield"/></svg></div>
+        <h3>Hidden damage</h3>
+        <p>Repairs and damage are common — and rarely disclosed. The truth surfaces only after the payment.</p>
+        <div class="quote">“Was this cycle damaged before?”</div>
+      </article>
+      <article class="problem-card reveal">
+        <div class="card-num">03</div>
+        <div class="problem-icon"><svg><use href="#i-swap"/></svg></div>
+        <h3>Ownership doubts</h3>
+        <p>Authenticity and ownership are unclear. There is no standard way to prove who legitimately owns what.</p>
+        <div class="quote">“Can I actually trust this seller?”</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section section-alt" id="how">
+    <div class="section-head reveal">
+      <div class="section-index">02 / THE MECHANISM</div>
+      <h2>Three steps from<br>unknown to <em>verified.</em></h2>
+      <p class="section-sub">The future of resale isn't just finding products — it's trusting them.</p>
+    </div>
+    <div class="steps">
+      <article class="step reveal">
+        <div class="step-no">01</div>
+        <div class="step-line"></div>
+        <h3>Seller registers</h3>
+        <p>Product details, purchase proof, images and a condition report go on record.</p>
+        <div class="step-tag">INPUT → RECORD</div>
+      </article>
+      <article class="step reveal">
+        <div class="step-no">02</div>
+        <div class="step-line"></div>
+        <h3>ProofPin creates identity</h3>
+        <p>A unique QR/NFC tag is issued, a product timeline is built, and a trust score is computed.</p>
+        <div class="step-tag">RECORD → IDENTITY</div>
+      </article>
+      <article class="step reveal">
+        <div class="step-no">03</div>
+        <h3>Buyer verifies</h3>
+        <p>Scan the tag. See the complete journey — owners, repairs, condition and authenticity.</p>
+        <div class="step-tag">IDENTITY → TRUST</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SOLUTION / PASSPORT -->
+  <section class="section passport-section" id="solution">
+    <div class="passport-copy reveal">
+      <div class="section-index">03 / THE PRODUCT</div>
+      <h2>A digital identity<br>card for every<br><em>physical thing.</em></h2>
+      <p class="section-sub">A unique QR/NFC identity attached to each item, so buyers can instantly verify its journey. The record persists — the product's story stays with it, owner after owner.</p>
+      <ul class="check-list">
+        <li><svg><use href="#i-check"/></svg> Persistent, tamper-resistant record</li>
+        <li><svg><use href="#i-check"/></svg> Every repair and check documented</li>
+        <li><svg><use href="#i-check"/></svg> Secure, transferable ownership</li>
+        <li><svg><use href="#i-check"/></svg> Instant verification with one scan</li>
+      </ul>
+      <button class="btn btn-lime" data-action="launch">Try the live platform <svg><use href="#i-arrow"/></svg></button>
+    </div>
+    <div class="passport-visual reveal">
+      <div class="passport-card">
+        <div class="passport-top"><span>PROOFPIN // DIGITAL PASSPORT</span><span class="passport-status"><i></i> VERIFIED</span></div>
+        <div class="passport-body">
+          <div class="passport-art"><div class="passport-orb"></div><span>PP</span></div>
+          <div class="passport-info">
+            <div class="micro">PRODUCT</div>
+            <h3>MacBook Air M1</h3>
+            <div class="micro">SERIAL · C02ZQ1X3LVDL</div>
+            <div class="passport-score"><span>TRUST SCORE</span><b>94</b><small>/100 · A+</small></div>
+          </div>
+        </div>
+        <div class="passport-bottom">
+          <div class="mini-qr" aria-hidden="true"></div>
+          <div class="micro">SCAN TO VERIFY<br><b>PP-4A2F-9C71</b></div>
+          <div class="passport-stamp">VERIFIED<br><span>22 · 11 · 2026</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section section-alt" id="features">
+    <div class="section-head reveal">
+      <div class="section-index">04 / CAPABILITIES</div>
+      <h2>Built for trust,<br>down to the data.</h2>
+      <p class="section-sub">Not another listing site. The infrastructure underneath one.</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature-card reveal"><div class="feature-ico"><svg><use href="#i-qr"/></svg></div><h3>Product identity</h3><p>QR/NFC identity linked to a persistent, permanent record that cannot be reset by a new owner.</p><span class="feature-no">F-01</span></article>
+      <article class="feature-card reveal"><div class="feature-ico"><svg><use href="#i-shield"/></svg></div><h3>Tamper-resistant history</h3><p>Repairs, condition checks and service events are recorded with actor and date — not editable after the fact.</p><span class="feature-no">F-02</span></article>
+      <article class="feature-card reveal"><div class="feature-ico"><svg><use href="#i-swap"/></svg></div><h3>Ownership transfer</h3><p>Secure digital transfer tied to the tag. Every handoff becomes part of the product's permanent story.</p><span class="feature-no">F-03</span></article>
+      <article class="feature-card reveal"><div class="feature-ico"><svg><use href="#i-spark"/></svg></div><h3>AI damage detection <small>SOON</small></h3><p>Planned computer-vision checks that flag undisclosed damage from seller-submitted photos.</p><span class="feature-no">F-04</span></article>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-band">
+    <div class="stat reveal"><div class="stat-num" data-count="12847">0</div><div class="stat-label">TOTAL TAG SCANS</div></div>
+    <div class="stat reveal"><div class="stat-num" data-count="9234">0</div><div class="stat-label">VERIFICATIONS</div></div>
+    <div class="stat reveal"><div class="stat-num" data-count="5" data-suffix="+">0</div><div class="stat-label">PRODUCT CATEGORIES</div></div>
+    <div class="stat reveal"><div class="stat-num" data-count="94" data-suffix="%">0</div><div class="stat-label">AVG. TRUST SCORE</div></div>
+  </section>
+
+  <!-- VISION -->
+  <section class="section" id="vision">
+    <div class="vision-grid">
+      <div class="vision-copy reveal">
+        <div class="section-index">05 / WHERE WE GO</div>
+        <h2>Become the trust layer<br>of the <em>circular<br>economy.</em></h2>
+        <p class="section-sub">"Every second-hand product should carry a trusted history."</p>
+        <div class="vision-quote">
+          <div><span>STUDENTS SELLING</span><p>Get better resale value and credibility.</p></div>
+          <div><span>STUDENTS BUYING</span><p>Gain trust and transparency in every purchase.</p></div>
+          <div><span>INSTITUTIONS</span><p>Equipment tracking and asset management.</p></div>
+        </div>
+      </div>
+      <div class="vision-timeline reveal">
+        <div class="vt-item"><span class="vt-dot"></span><div class="vt-year">TODAY</div><h4>College resale market</h4><p>Laptops, cycles, cameras and furniture within campus communities.</p></div>
+        <div class="vt-item"><span class="vt-dot"></span><div class="vt-year">TOMORROW</div><h4>Wider electronics market</h4><p>Phones, consoles and premium devices with verified condition reports.</p></div>
+        <div class="vt-item"><span class="vt-dot"></span><div class="vt-year">FUTURE</div><h4>Global resale ecosystem</h4><p>Vehicles, luxury goods and rental equipment on shared trust infrastructure.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-inner reveal">
+      <div class="section-index">06 / GET STARTED</div>
+      <h2>Don't just buy a used product.<br><em>Know its story.</em></h2>
+      <p>Register an item, issue a ProofPin tag, and let the history speak for itself.</p>
+      <div class="hero-cta">
+        <button class="btn btn-lime btn-lg" data-action="launch">Launch the app <svg><use href="#i-arrow"/></svg></button>
+        <button class="btn btn-outline btn-lg" data-action="verify">Verify a product <svg><use href="#i-qr"/></svg></button>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= DASHBOARD ================= -->
+<section class="view view-app" id="view-dashboard">
+  <div class="app-head">
+    <div>
+      <div class="section-index">PLATFORM / DASHBOARD</div>
+      <h1>Your product <em>registry.</em></h1>
+      <p>Register products, track their history, and share verified proof with buyers.</p>
+    </div>
+    <div class="app-head-actions">
+      <button class="btn btn-outline" id="dashExplore">Explore all</button>
+      <button class="btn btn-lime" id="dashNew"><svg><use href="#i-plus"/></svg> Register product</button>
+    </div>
+  </div>
+
+  <div id="dashAuth" class="auth-panel hidden">
+    <div class="auth-panel-inner">
+      <div class="section-index">MEMBERS ONLY</div>
+      <h2>Sign in to manage<br>your products.</h2>
+      <p>Demo account: <b>demo@proofpin.in</b> / <b>demo1234</b></p>
+      <button class="btn btn-lime" id="dashSignIn">Sign in <svg><use href="#i-arrow"/></svg></button>
+    </div>
+  </div>
+
+  <div id="dashContent">
+    <div class="dash-stats">
+      <div class="dash-stat"><span>MY PRODUCTS</span><b id="statProducts">0</b></div>
+      <div class="dash-stat"><span>AVG. TRUST</span><b id="statTrust">—</b></div>
+      <div class="dash-stat"><span>VERIFIED EVENTS</span><b id="statEvents">0</b></div>
+      <div class="dash-stat"><span>CATEGORIES</span><b id="statCats">0</b></div>
+    </div>
+    <div class="dash-toolbar">
+      <div class="search-field"><svg><use href="#i-search"/></svg><input id="dashSearch" type="search" placeholder="Search your products, PIN, brand..." /></div>
+      <div class="filter-chips" id="dashFilters"></div>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+    <div class="catalog-wrap" id="catalogWrap">
+      <div class="catalog-title"><h3>Community registry</h3><span>LIVE FROM THE NETWORK</span></div>
+      <div class="product-grid" id="catalogGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRODUCT DETAIL ================= -->
+<section class="view view-app" id="view-product">
+  <button class="back-link" id="productBack">← Back to dashboard</button>
+  <div id="productDetail"></div>
+</section>
+
+<!-- ================= VERIFY ================= -->
+<section class="view view-app" id="view-verify">
+  <div class="verify-wrap">
+    <div class="verify-intro">
+      <div class="section-index">VERIFICATION TERMINAL</div>
+      <h1>Scan. Verify.<br><em>Know the story.</em></h1>
+      <p>Enter the ProofPin code printed on the tag. Every ownership change, repair and condition check appears here — instantly.</p>
+      <div class="verify-input-wrap">
+        <input id="verifyInput" type="text" maxlength="14" placeholder="PP-XXXX-XXXX" autocomplete="off" spellcheck="false" />
+        <button class="btn btn-lime btn-lg" id="verifyBtn">Verify <svg><use href="#i-arrow"/></svg></button>
+      </div>
+      <div class="verify-hint">Try a live code: <button id="tryPin" class="link-btn">PP-4A2F-9C71</button></div>
+      <div id="verifyResult"></div>
+    </div>
+    <div class="verify-art">
+      <div class="scan-ring"><div class="scan-ring-inner"><svg><use href="#i-qr"/></svg></div></div>
+      <div class="scan-lines"></div>
+      <div class="micro">SCANNING SURFACE // 03</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="footer-brand"><span class="brand-mark"><svg><use href="#i-pin"/></svg></span><span class="brand-word">PROOF<span>PIN</span></span></div>
+  <p>Every product has a story. We make it trustworthy.</p>
+  <div class="footer-meta"><span>© 2026 PROOFPIN</span><span>TRUST · TRANSPARENCY · SUSTAINABILITY</span><span>MADE FOR THE CIRCULAR ECONOMY</span></div>
+</footer>
+
+<!-- MODAL ROOT -->
+<div class="modal-root hidden" id="modalRoot">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal" id="modalBox" role="dialog" aria-modal="true"></div>
+</div>
+<div class="toast-stack" id="toastStack"></div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
